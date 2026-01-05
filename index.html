@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoostChannel | AI Automation & Social Media Marketing Agency</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom font and scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #060914; /* Very Dark Background */
+            color: #e5e7eb; /* Light text */
+        }
+
+        /* 1. Custom Grid Background Pattern (for Hero Section) */
+        .grid-bg {
+            background-color: #060914;
+            background-image:
+                repeating-linear-gradient(0deg, #1b1e2a 0, #1b1e2a 1px, transparent 1px, transparent 50px),
+                repeating-linear-gradient(90deg, #1b1e2a 0, #1b1e2a 1px, transparent 1px, transparent 50px);
+            background-size: 50px 50px;
+        }
+
+        /* 2. AI Core Visual Simulation */
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 40px #7c3aed, 0 0 10px #3b82f6; opacity: 0.9; }
+            50% { box-shadow: 0 0 60px #7c3aed, 0 0 20px #3b82f6; opacity: 1; }
+        }
+        .ai-visual-chip {
+            width: 300px;
+            height: 300px;
+            background: rgba(59, 130, 246, 0.1); /* Blue glow base */
+            border: 1px solid rgba(124, 58, 237, 0.5); /* Purple border */
+            border-radius: 20%;
+            animation: glowPulse 5s ease-in-out infinite;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem;
+        }
+        /* Inner lines/circuitry simulation */
+        .ai-visual-chip::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 15%;
+            transform: rotate(10deg);
+        }
+
+        /* 3. Gradient Text (Blue to Purple) */
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* 4. Primary CTA Button Style (Solid Blue) */
+        .primary-cta {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+        .primary-cta:hover {
+            background-color: #2563eb;
+            transform: scale(1.02);
+        }
+
+        /* 5. Secondary CTA Button Style (Dark, Bordered) */
+        .secondary-cta {
+            background-color: transparent;
+            color: #e5e7eb;
+            border: 1px solid #374151; /* Dark border */
+        }
+        .secondary-cta:hover {
+            background-color: #1f2937;
+            border-color: #4b5563;
+        }
+        
+        /* Card hover effect (adjusting shadow for dark theme) */
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2); /* Soft blue glow on hover */
+            border-color: #3b82f6;
+        }
+
+        /* Ensure scrollbar remains dark */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 10px; }
+        ::-webkit-scrollbar-track { background: #0e111a; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-[#060914]/95 backdrop-blur-sm border-b border-[#1b1e2a]">
+        <nav class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-extrabold gradient-text">BoostChannel</a>
+            <div class="space-x-4 hidden md:flex">
+                <a href="#services" class="text-gray-300 hover:text-blue-400 transition duration-200">Services</a>
+                <a href="#results" class="text-gray-300 hover:text-blue-400 transition duration-200">Results</a>
+                <a href="#pricing" class="text-gray-300 hover:text-blue-400 transition duration-200">Pricing</a>
+                <!-- NEW: Learn More Link -->
+                <a href="#" id="open-learn-more" class="text-gray-300 hover:text-blue-400 transition duration-200">Learn More</a>
+            </div>
+            <!-- Header button matching primary CTA style -->
+            <a href="#book" class="hidden md:inline-flex items-center primary-cta font-semibold py-2 px-4 rounded-lg shadow-lg transition duration-300 transform hover:scale-105">
+                Book a Meeting <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+            </a>
+            <!-- Simple Mobile Menu Icon (Placeholder functionality) -->
+            <button class="md:hidden text-white">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. Hero Section (with Grid Background) -->
+        <section class="grid-bg relative pt-20 pb-16 md:pt-32 md:pb-28 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content Area -->
+                <div class="relative z-20 lg:col-span-7 text-left">
+                    <p class="text-sm font-medium text-gray-400 mb-4 flex items-center">
+                        <i data-lucide="sparkles" class="w-4 h-4 mr-2 text-blue-400"></i> AI-Powered Marketing Solutions
+                    </p>
+                    <h1 class="text-5xl md:text-7xl lg:text-7xl font-extrabold leading-tight tracking-tighter mb-6">
+                        <span class="block text-white">Grow Faster With</span>
+                        <span class="gradient-text block">Automation & Social Media</span>
+                        <span class="block text-white">Marketing</span>
+                    </h1>
+                    <p class="text-lg text-gray-400 max-w-xl mb-10">
+                        We help businesses automate workflows, capture more leads, and scale their online presence using cutting-edge AI tools.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 mb-12">
+                        <!-- Primary CTA -->
+                        <a href="#book" class="cta-button primary-cta inline-flex items-center font-bold text-lg py-3 px-6 rounded-lg transition duration-300 transform hover:scale-105">
+                            Get Started <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                        </a>
+                        <!-- Secondary CTA -->
+                        <a href="#" id="open-learn-more-hero" class="cta-button secondary-cta inline-flex items-center font-bold text-lg py-3 px-6 rounded-lg transition duration-300">
+                            Learn More About Our Tech
+                        </a>
+                    </div>
+                    
+                    <!-- Stats Block (Matching Image Style) -->
+                    <div class="flex flex-wrap gap-8 pt-4">
+                        <div class="pr-6 border-r border-[#1b1e2a]">
+                            <p class="text-3xl font-extrabold text-blue-400">500+</p>
+                            <p class="text-gray-500">Projects Delivered</p>
+                        </div>
+                        <div class="pr-6 border-r border-[#1b1e2a]">
+                            <p class="text-3xl font-extrabold text-blue-400">98%</p>
+                            <p class="text-gray-500">Client Satisfaction</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-blue-400">24/7</p>
+                            <p class="text-gray-500">AI Support</p>
+                        </div>
+                    </div>
+                </div>
+
+                        <!-- Terms of Service Modal -->
+                        <div id="terms-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden">
+                            <div class="bg-[#0e111a] text-gray-200 rounded-2xl border border-[#1b1e2a] max-w-3xl w-full mx-4 p-6">
+                                <div class="flex justify-between items-start mb-4">
+                                    <h3 class="text-2xl font-bold">Terms of Service</h3>
+                                    <button id="close-terms" class="text-gray-400 hover:text-white" aria-label="Close terms of service">Close</button>
+                                </div>
+                                <div class="text-sm text-gray-300 max-h-[60vh] overflow-auto space-y-4">
+                                    <p>These Terms of Service govern your use of BoostChannel's website and services. By using the site you agree to these terms.</p>
+                                    <h4 class="font-semibold">Use of site</h4>
+                                    <p>Users must not misuse the website; do not attempt to interfere with services or access restricted content.</p>
+                                    <h4 class="font-semibold">Intellectual property</h4>
+                                    <p>All content on this site is owned or licensed by BoostChannel. Reproduction without permission is prohibited.</p>
+                                    <h4 class="font-semibold">Limitations of liability</h4>
+                                    <p>BoostChannel provides services as-is and is not liable for indirect damages. Consult a full legal agreement for complete terms.</p>
+                                    <p class="text-xs text-gray-400">This is a short in-page terms summary. Replace with full legal terms or link a dedicated `terms.html` for the authoritative document.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                <!-- Right Visual Area (AI Chip Simulation) -->
+                <div class="hidden lg:flex lg:col-span-5 justify-center">
+                    <div class="ai-visual-chip">
+                        <!-- Simulated Brain/Circuitry Icon -->
+                        <i data-lucide="brain" class="w-24 h-24 text-blue-400/80"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learn More Modal: SMMA & AI Automations -->
+            <div id="learn-more-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden">
+                <div class="bg-[#0e111a] text-gray-200 rounded-2xl border border-[#1b1e2a] max-w-4xl w-full mx-4 p-6 max-h-[80vh] overflow-auto">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="text-2xl font-bold">Learn More — <span class="gradient-text">SMMA & AI Automations</span></h3>
+                        <button id="close-learn-more" class="text-gray-400 hover:text-white" aria-label="Close learn more">Close</button>
+                    </div>
+                    <div class="text-sm text-gray-300 space-y-6">
+                        <p>This section explains what a Social Media Marketing Agency (SMMA) offering looks like today and how AI-powered automations transform delivery, scale, and ROI.</p>
+
+                        <div>
+                            <h4 class="text-lg font-semibold mb-3">What is SMMA (Social Media Marketing Agency)?</h4>
+                            <p class="text-gray-300 mb-3">An SMMA provides social strategy, content production, community management, and paid/social campaigns to grow an organization's brand and leads. Modern SMMAs combine creative content (video, short-form), audience targeting, and conversion funnels.</p>
+                            <ul class="list-disc ml-5 text-gray-300 space-y-1">
+                                <li>Content strategy &amp; production (short-form video, posts, reels)</li>
+                                <li>Audience building &amp; engagement</li>
+                                <li>Paid media campaigns &amp; optimization</li>
+                                <li>Analytics, reporting, and conversion optimization</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-semibold mb-3">Where AI Automations Fit</h4>
+                            <p class="text-gray-300 mb-3">AI automations augment each SMMA function so your team focuses on high-impact strategy while software handles repeatable tasks. We commonly automate:</p>
+                            <ul class="list-disc ml-5 text-gray-300 space-y-1">
+                                <li><strong>Content generation:</strong> AI-assisted scripts, captions, and thumbnail suggestions to speed up production.</li>
+                                <li><strong>Scheduling &amp; distribution:</strong> Automatically publish content across platforms and adapt formats.</li>
+                                <li><strong>Lead capture &amp; qualification:</strong> Chatbots and automated funnels collect leads and qualify them.</li>
+                                <li><strong>Reporting &amp; optimization:</strong> Automated dashboards, anomaly detection, and A/B testing.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-semibold mb-3">Real Examples (How We Implement It)</h4>
+                            <p class="text-gray-300 mb-2"><strong>AI Chatbot for Lead Qualification:</strong> Deploy a conversational flow on your site to capture lead intent, budget, and timeline. Qualified leads are pushed to CRM and Slack.</p>
+                            <p class="text-gray-400 text-xs mb-3">Typical stack: chat widget + n8n/Zapier + CRM (HubSpot/Pipedrive) + Slack.</p>
+                            <p class="text-gray-300 mb-2"><strong>Automated Content Pipeline:</strong> Use AI to generate captions, repurpose long-form video into shorts, and queue posts with variants tailored to each platform.</p>
+                            <p class="text-gray-400 text-xs">Typical stack: AI content model + video editor + scheduling tool (Buffer/Meta Creator Studio).</p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-semibold mb-3">Benefits to Your Business</h4>
+                            <ul class="list-disc ml-5 text-gray-300 space-y-1">
+                                <li>Faster content turnaround and consistent posting cadence</li>
+                                <li>Higher lead volume with automated qualification</li>
+                                <li>Better allocation of human resources to strategy and creative</li>
+                                <li>Clearer ROI via automated reporting and dashboards</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="text-lg font-semibold mb-3">How to Start with BoostChannel</h4>
+                            <ol class="list-decimal ml-5 text-gray-300 space-y-1">
+                                <li>Book a free strategy session (use the Book CTA on the site).</li>
+                                <li>We audit your current stack and identify quick wins.</li>
+                                <li>We implement an initial automation pilot (chatbot, content pipeline, or reporting).</li>
+                                <li>We iterate and scale once KPIs improve.</li>
+                            </ol>
+                        </div>
+
+                        <div class="text-center pt-4">
+                            <a href="https://calendly.com/gurkaranlol700/30min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center primary-cta font-bold text-sm py-2 px-4 rounded-lg transition duration-300 transform hover:scale-105">
+                                <i data-lucide="calendar" class="w-4 h-4 mr-2"></i> Book a Strategy Session
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Call to Action from the image -->
+            <div class="relative z-20 max-w-7xl mx-auto px-6 lg:px-8 mt-16 flex justify-between items-center border-t border-[#1b1e2a] pt-6">
+                 <div>
+                    <p class="text-white font-semibold">Ready to get started?</p>
+                    <p class="text-gray-500 text-sm">Schedule your free consultation today</p>
+                </div>
+                <!-- Button matching the specific style in the image's bottom right -->
+                <a href="#book" class="inline-flex items-center bg-blue-600 text-white font-semibold py-3 px-5 rounded-lg transition duration-300 hover:bg-blue-700">
+                    <i data-lucide="briefcase" class="w-5 h-5 mr-2"></i> Book Now <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Services Section -->
+        <section id="services" class="py-24 bg-[#0e111a]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-4">Our <span class="gradient-text">Core Services</span></h2>
+                <p class="text-center text-gray-400 text-lg mb-16 max-w-2xl mx-auto">
+                    Transforming manual effort into automated efficiency across your entire business stack.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card 1: AI Automation Workflows -->
+                    <div class="service-card p-8 bg-[#151a28] border border-gray-800 rounded-2xl">
+                        <div class="p-3 inline-flex rounded-full bg-purple-600/30 text-purple-400 mb-4">
+                            <i data-lucide="workflow" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">AI Automation Workflows</h3>
+                        <p class="text-gray-400">Implement custom automation flows using tools like n8n, Zapier, and Make to connect your entire tech stack and eliminate manual tasks.</p>
+                    </div>
+
+                    <!-- Service Card 2: Social Media Management -->
+                    <div class="service-card p-8 bg-[#151a28] border border-gray-800 rounded-2xl">
+                        <div class="p-3 inline-flex rounded-full bg-indigo-600/30 text-indigo-400 mb-4">
+                            <i data-lucide="megaphone" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Social Media Management</h3>
+                        <p class="text-gray-400">Full-service management including scheduling, engagement, and AI-driven performance optimization across all major platforms.</p>
+                    </div>
+
+                    <!-- Service Card 3: AI Chatbot Setup -->
+                    <div class="service-card p-8 bg-[#151a28] border border-gray-800 rounded-2xl">
+                        <div class="p-3 inline-flex rounded-full bg-pink-600/30 text-pink-400 mb-4">
+                            <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">AI Chatbot Setup</h3>
+                        <p class="text-gray-400">Deploy intelligent, 24/7 chatbots for customer support, lead qualification, and sales on your website or social channels.</p>
+                    </div>
+
+                    <!-- Service Card 4: Content Creation & Video Editing -->
+                    <div class="service-card p-8 bg-[#151a28] border border-gray-800 rounded-2xl">
+                        <div class="p-3 inline-flex rounded-full bg-emerald-600/30 text-emerald-400 mb-4">
+                            <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Content Creation & Video Editing</h3>
+                        <p class="text-gray-400">High-quality, AI-assisted content generation and professional video editing for engaging campaigns and viral shorts.</p>
+                    </div>
+
+                    <!-- Service Card 5: Lead Generation Systems -->
+                    <div class="service-card p-8 bg-[#151a28] border border-gray-800 rounded-2xl">
+                        <div class="p-3 inline-flex rounded-full bg-yellow-600/30 text-yellow-400 mb-4">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Lead Generation Systems</h3>
+                        <p class="text-gray-400">Develop and automate systems that consistently capture, qualify, and nurture high-value leads from various online sources.</p>
+                    </div>
+
+                    <!-- Service Card 6: Website & Funnel Development -->
+                    <div class="service-card p-8 bg-[#151a28] border border-gray-800 rounded-2xl">
+                        <div class="p-3 inline-flex rounded-full bg-cyan-600/30 text-cyan-400 mb-4">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Website & Funnel Development</h3>
+                        <p class="text-gray-400">Design and build high-converting websites and landing page funnels optimized for speed, UX, and performance metrics.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Why Choose Us -->
+        <section class="py-24 bg-[#060914]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-2 lg:gap-12 items-center">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-bold mb-4">The <span class="gradient-text">BoostChannel Advantage</span></h2>
+                        <p class="text-gray-400 text-lg mb-10">
+                            We bridge the gap between AI capabilities and real-world business growth, delivering solutions that are not just smart, but scalable and practical.
+                        </p>
+
+                        <ul class="space-y-6">
+                            <!-- Feature 1 -->
+                            <li class="flex items-start space-x-4 p-4 bg-[#151a28] rounded-xl border border-blue-800/50 hover:bg-[#1f2937] transition">
+                                <div class="text-blue-400 mt-1">
+                                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xl font-semibold text-white">AI-Optimized Processes</p>
+                                    <p class="text-gray-400">Every strategy is built on data and refined by machine learning models for peak efficiency, not guesswork.</p>
+                                </div>
+                            </li>
+                            <!-- Feature 2 -->
+                            <li class="flex items-start space-x-4 p-4 bg-[#151a28] rounded-xl border border-blue-800/50 hover:bg-[#1f2937] transition">
+                                <div class="text-blue-400 mt-1">
+                                    <i data-lucide="clock" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xl font-semibold text-white">24/7 Automation</p>
+                                    <p class="text-gray-400">Our workflows never sleep. Your business continues to capture leads and serve customers around the clock, globally.</p>
+                                </div>
+                            </li>
+                            <!-- Feature 3 -->
+                            <li class="flex items-start space-x-4 p-4 bg-[#151a28] rounded-xl border border-blue-800/50 hover:bg-[#1f2937] transition">
+                                <div class="text-blue-400 mt-1">
+                                    <i data-lucide="bar-chart-2" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xl font-semibold text-white">Real Reporting & Analytics</p>
+                                    <p class="text-gray-400">Clear, transparent dashboards showing exactly how much time and money our automation and marketing efforts are saving and generating.</p>
+                                </div>
+                            </li>
+                            <!-- Feature 4 -->
+                            <li class="flex items-start space-x-4 p-4 bg-[#151a28] rounded-xl border border-blue-800/50 hover:bg-[#1f2937] transition">
+                                <div class="text-blue-400 mt-1">
+                                    <i data-lucide="dollar-sign" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xl font-semibold text-white">Affordable Scaling Plans</p>
+                                    <p class="text-gray-400">Flexible service tiers designed to provide a positive ROI, from startups to large enterprises.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- Visual Placeholder for this section -->
+                    <div class="hidden lg:block relative p-10 bg-[#0e111a] rounded-3xl shadow-2xl border border-[#1b1e2a]">
+                        <div class="flex justify-center items-center h-full py-16">
+                            <i data-lucide="activity" class="w-32 h-32 text-blue-400/50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Case Studies / Results -->
+        <section id="results" class="py-24 bg-[#0e111a]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Proven <span class="gradient-text">Client Results</span></h2>
+                <p class="text-gray-400 text-lg mb-16 max-w-2xl mx-auto">
+                    Tangible outcomes that demonstrate the power of intelligent automation and targeted marketing.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Result Card 1 (Blue) -->
+                    <div class="p-8 bg-blue-600/10 border border-blue-600 rounded-2xl shadow-xl transform transition hover:scale-[1.02]">
+                        <p class="text-6xl font-extrabold gradient-text mb-2">40%+</p>
+                        <p class="text-xl font-semibold text-white mb-1">Increase in Qualified Leads</p>
+                        <p class="text-blue-200">Achieved through optimized AI lead-scoring funnels and targeted social campaigns.</p>
+                    </div>
+
+                    <!-- Result Card 2 (Purple) -->
+                    <div class="p-8 bg-purple-600/10 border border-purple-600 rounded-2xl shadow-xl transform transition hover:scale-[1.02]">
+                        <p class="text-6xl font-extrabold gradient-text mb-2">120+</p>
+                        <p class="text-xl font-semibold text-white mb-1">Tasks Automated per Client</p>
+                        <p class="text-purple-200">Covering data entry, reporting, customer service, and content distribution.</p>
+                    </div>
+
+                    <!-- Result Card 3 (Cyan - Blue accent) -->
+                    <div class="p-8 bg-cyan-600/10 border border-cyan-600 rounded-2xl shadow-xl transform transition hover:scale-[1.02]">
+                        <p class="text-6xl font-extrabold gradient-text mb-2">50+ Hrs</p>
+                        <p class="text-xl font-semibold text-white mb-1">Saved Monthly per Employee</p>
+                        <p class="text-cyan-200">Reallocating valuable human capital back to strategic growth initiatives.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Testimonials -->
+        <section class="py-24 bg-[#060914]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">What Our Clients Say</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Testimonial 1 -->
+                    <div class="p-6 bg-[#151a28] rounded-xl border-t-4 border-blue-600 shadow-lg">
+                        <p class="text-gray-300 italic mb-4">"The AI chatbot alone transformed our lead qualification process. We are now capturing high-intent prospects 24/7. Highly recommended!"</p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/40x40/3b82f6/ffffff?text=JT" alt="Client Photo" class="w-10 h-10 rounded-full mr-3 border-2 border-blue-500">
+                            <div>
+                                <p class="font-semibold text-white">Jason Turner</p>
+                                <p class="text-sm text-gray-500">CTO, TechSphere Solutions</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 2 -->
+                    <div class="p-6 bg-[#151a28] rounded-xl border-t-4 border-purple-600 shadow-lg">
+                        <p class="text-gray-300 italic mb-4">"Our social media growth was stagnant. BoostChannel implemented an AI content pipeline that immediately boosted engagement and follower count."</p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/40x40/7c3aed/ffffff?text=ML" alt="Client Photo" class="w-10 h-10 rounded-full mr-3 border-2 border-purple-500">
+                            <div>
+                                <p class="font-semibold text-white">Maria Lopez</p>
+                                <p class="text-sm text-gray-500">Marketing Director, Global Foods</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial 3 -->
+                    <div class="p-6 bg-[#151a28] rounded-xl border-t-4 border-cyan-600 shadow-lg">
+                        <p class="text-gray-300 italic mb-4">"We saved over 60 hours last month just by automating internal reporting. Their solutions are clean, efficient, and a dream to integrate."</p>
+                        <div class="flex items-center">
+                            <img src="https://placehold.co/40x40/06b6d4/ffffff?text=RW" alt="Client Photo" class="w-10 h-10 rounded-full mr-3 border-2 border-cyan-500">
+                            <div>
+                                <p class="font-semibold text-white">Robert White</p>
+                                <p class="text-sm text-gray-500">Operations Manager, FinServe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Pricing Section -->
+        <section id="pricing" class="py-24 bg-[#0e111a]">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Tailored <span class="gradient-text">Enterprise Plan</span></h2>
+                <p class="text-gray-400 text-lg mb-16 max-w-2xl mx-auto">
+                    For large organizations with complex, bespoke requirements, we offer a dedicated, custom-scoped plan.
+                </p>
+
+                <div class="max-w-xl mx-auto">
+                    <!-- Enterprise Plan -->
+                    <div class="p-8 bg-[#151a28] rounded-2xl border-4 border-blue-600 shadow-2xl transition duration-300">
+                        <h3 class="text-3xl font-bold mb-4 text-white">Enterprise Solutions</h3>
+                        <p class="text-gray-400 mb-8 text-xl">For organizations requiring tailored integration, dedicated support, and specialized security audits.</p>
+                        <p class="text-6xl font-extrabold mb-10 gradient-text">Custom Quote</p>
+                        <ul class="text-left space-y-4 mb-10">
+                            <li class="flex items-center text-white text-lg"><i data-lucide="shield-check" class="w-5 h-5 mr-3 text-blue-500"></i> Bespoke Workflow Development & Integration</li>
+                            <li class="flex items-center text-white text-lg"><i data-lucide="users" class="w-5 h-5 mr-3 text-blue-500"></i> Dedicated Head of Automation (SLA Backed)</li>
+                            <li class="flex items-center text-white text-lg"><i data-lucide="bar-chart-3" class="w-5 h-5 mr-3 text-blue-500"></i> White-Label Reporting & Advanced Analytics</li>
+                            <li class="flex items-center text-white text-lg"><i data-lucide="lock" class="w-5 h-5 mr-3 text-blue-500"></i> Custom Security Audit & Compliance</li>
+                            <li class="flex items-center text-white text-lg"><i data-lucide="factory" class="w-5 h-5 mr-3 text-blue-500"></i> On-site Integration & Training Support</li>
+                        </ul>
+                        <!-- Primary CTA Button Style -->
+                        <a href="#book" class="w-full block primary-cta font-semibold py-4 rounded-lg text-xl transition duration-300 transform hover:scale-[1.01]">Contact Sales for Quote</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Book Meeting Section (Footer CTA) -->
+        <section id="book" class="py-20 bg-[#060914] border-t border-[#1b1e2a]">
+            <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-white mb-6">Ready to Scale Your Channels?</h2>
+                <p class="text-lg text-gray-400 mb-10">
+                    Schedule a free, non-binding strategy session to map out your first AI workflow and marketing plan.
+                </p>
+                <a href="https://calendly.com/gurkaranlol700/30min" target="_blank" rel="noopener noreferrer" class="inline-flex items-center primary-cta font-bold text-xl py-4 px-8 rounded-xl transition duration-300 transform hover:scale-105">
+                    <i data-lucide="calendar" class="w-6 h-6 mr-3"></i> Book Strategy Session
+                </a>
+            </div>
+        </section>
+
+
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="bg-[#060914] border-t border-[#1b1e2a] pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-10">
+            <!-- Col 1: Logo & Mission -->
+            <div class="col-span-2 md:col-span-1">
+                <a href="#" class="text-2xl font-extrabold gradient-text">BoostChannel</a>
+                <p class="text-gray-500 text-sm mt-4">Driving efficiency and growth through intelligent automation and strategic social marketing.</p>
+            </div>
+
+            <!-- Col 2: Services Links -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">Our Focus</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="#services" class="hover:text-blue-400 transition">AI Workflow Setup</a></li>
+                    <li><a href="#services" class="hover:text-blue-400 transition">Social Media Mgmt</a></li>
+                    <li><a href="#services" class="hover:text-blue-400 transition">Lead Generation</a></li>
+                    <li><a href="#pricing" class="hover:text-blue-400 transition">Scaling Plans</a></li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Contact Info -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">Get in Touch</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li class="flex items-center">
+                        <i data-lucide="mail" class="w-4 h-4 mr-2 text-blue-400"></i>
+                        <a href="mailto:hello@boostchannel.ai" class="hover:text-blue-400 transition">hello@boostchannel.ai</a>
+                    </li>
+                    <li class="flex items-center">
+                        <i data-lucide="phone" class="w-4 h-4 mr-2 text-blue-400"></i>
+                        <a href="tel:+15551234567" class="hover:text-blue-400 transition">+1 (555) 123-4567</a>
+                    </li>
+                    <li class="flex items-center pt-2 space-x-4">
+                        <a href="https://www.linkedin.com/in/boost-channel-a38a7a369" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition" aria-label="Follow us on LinkedIn"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                        <a href="https://www.instagram.com/boostchannel.inc/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="https://x.com/boostchannelinc" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-blue-400 transition" aria-label="Follow us on X"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 4: Legal -->
+            <div>
+                <h4 class="text-lg font-semibold text-white mb-4">Legal</h4>
+                <ul class="space-y-3 text-gray-400 text-sm">
+                    <li><a href="#" id="open-privacy" class="hover:text-blue-400 transition" aria-controls="privacy-modal">Privacy Policy</a></li>
+                    <li><a href="#" id="open-terms" class="hover:text-blue-400 transition" aria-controls="terms-modal">Terms of Service</a></li>
+                    <li><a href="#" id="open-cookies" class="hover:text-blue-400 transition" aria-controls="cookies-modal">Cookie Settings</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-12 border-t border-[#1b1e2a] pt-8 text-center text-gray-500 text-sm">
+            &copy; 2025 BoostChannel. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Privacy Policy Modal -->
+    <div id="privacy-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden">
+        <div class="bg-[#0e111a] text-gray-200 rounded-2xl border border-[#1b1e2a] max-w-3xl w-full mx-4 p-6">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="text-2xl font-bold">Privacy Policy</h3>
+                <button id="close-privacy" class="text-gray-400 hover:text-white" aria-label="Close privacy policy">Close</button>
+            </div>
+            <div class="text-sm text-gray-300 max-h-[60vh] overflow-auto space-y-4">
+                <p>This Privacy Policy explains how BoostChannel collects, uses, and shares personal information when you use this website.</p>
+                <h4 class="font-semibold">Information we collect</h4>
+                <ul class="list-disc ml-5 text-gray-300">
+                    <li>Contact details you provide (email, phone) when you request a meeting.</li>
+                    <li>Usage data via analytics (if enabled in Cookie Settings).</li>
+                </ul>
+                <h4 class="font-semibold">How we use information</h4>
+                <p>We use collected information to respond to inquiries, provide services, improve the website, and comply with legal obligations.</p>
+                <h4 class="font-semibold">Third-party services</h4>
+                <p>We may use external services (analytics, calendaring) — check Cookie Settings to control analytics cookies.</p>
+                <p class="text-xs text-gray-400">This is a short in-page policy. For a full policy, replace this content with your legal text or link a dedicated `privacy.html` page.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Settings Modal -->
+    <div id="cookies-modal" class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 hidden">
+        <div class="bg-[#0e111a] text-gray-200 rounded-2xl border border-[#1b1e2a] max-w-2xl w-full mx-4 p-6">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="text-2xl font-bold">Cookie Settings</h3>
+                <button id="close-cookies" class="text-gray-400 hover:text-white" aria-label="Close cookie settings">Close</button>
+            </div>
+            <div class="text-sm text-gray-300 space-y-4">
+                <p>Control which categories of cookies you allow. Necessary cookies are always enabled.</p>
+                <div class="pt-2">
+                    <label class="flex items-center justify-between p-3 bg-[#151a28] rounded-md">
+                        <div>
+                            <div class="font-semibold">Necessary</div>
+                            <div class="text-xs text-gray-400">Required for basic site functionality.</div>
+                        </div>
+                        <input type="checkbox" id="cookie-necessary" disabled checked class="ml-4" />
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center justify-between p-3 bg-[#151a28] rounded-md">
+                        <div>
+                            <div class="font-semibold">Analytics</div>
+                            <div class="text-xs text-gray-400">Helps us improve the site. Turn off to disable tracking.</div>
+                        </div>
+                        <input type="checkbox" id="cookie-analytics" class="ml-4" />
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center justify-between p-3 bg-[#151a28] rounded-md">
+                        <div>
+                            <div class="font-semibold">Marketing</div>
+                            <div class="text-xs text-gray-400">Used to personalize ads and offers.</div>
+                        </div>
+                        <input type="checkbox" id="cookie-marketing" class="ml-4" />
+                    </label>
+                </div>
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button id="save-cookie-prefs" class="primary-cta font-semibold py-2 px-4 rounded-lg">Save preferences</button>
+                    <button id="cancel-cookie-prefs" class="secondary-cta font-semibold py-2 px-4 rounded-lg">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialize Lucide Icons & FIX for cross-page hash navigation; also attach modal handlers -->
+    <script>
+        (function(){
+            const COOKIE_KEY = 'bc_cookies';
+            const defaults = { necessary: true, analytics: false, marketing: false };
+
+            function loadPrefs(){
+                try{
+                    const raw = localStorage.getItem(COOKIE_KEY);
+                    return raw ? JSON.parse(raw) : defaults;
+                }catch(e){ return defaults; }
+            }
+
+            function savePrefs(p){
+                try{ localStorage.setItem(COOKIE_KEY, JSON.stringify(p)); }catch(e){}
+            }
+
+            function applyPrefsToUI(){
+                const p = loadPrefs();
+                const a = document.getElementById('cookie-analytics');
+                const m = document.getElementById('cookie-marketing');
+                if(a) a.checked = !!p.analytics;
+                if(m) m.checked = !!p.marketing;
+            }
+
+            function openModal(id){
+                const el = document.getElementById(id);
+                if(!el) return;
+                el.classList.remove('hidden');
+            }
+            function closeModal(id){
+                const el = document.getElementById(id);
+                if(!el) return;
+                el.classList.add('hidden');
+            }
+
+            document.addEventListener('DOMContentLoaded', function() {
+                // lucide icons
+                if(window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+
+                // preserve existing hash-scroll fix
+                if (window.location.hash) {
+                    requestAnimationFrame(() => { setTimeout(() => {
+                        const hash = window.location.hash;
+                        const target = document.querySelector(hash);
+                        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 50); });
+                }
+
+                // Hook modal openers
+                const openPrivacy = document.getElementById('open-privacy');
+                const openCookies = document.getElementById('open-cookies');
+                const openTerms = document.getElementById('open-terms');
+                const openLearnMore = document.getElementById('open-learn-more');
+                const openLearnMoreHero = document.getElementById('open-learn-more-hero');
+                if(openPrivacy) openPrivacy.addEventListener('click', (e)=>{ e.preventDefault(); openModal('privacy-modal'); });
+                if(openCookies) openCookies.addEventListener('click', (e)=>{ e.preventDefault(); applyPrefsToUI(); openModal('cookies-modal'); });
+                if(openTerms) openTerms.addEventListener('click', (e)=>{ e.preventDefault(); openModal('terms-modal'); });
+                if(openLearnMore) openLearnMore.addEventListener('click', (e)=>{ e.preventDefault(); openModal('learn-more-modal'); });
+                if(openLearnMoreHero) openLearnMoreHero.addEventListener('click', (e)=>{ e.preventDefault(); openModal('learn-more-modal'); });
+
+                // Hook closers
+                const closePrivacy = document.getElementById('close-privacy');
+                const closeCookies = document.getElementById('close-cookies');
+                const closeTerms = document.getElementById('close-terms');
+                const closeLearnMore = document.getElementById('close-learn-more');
+                if(closePrivacy) closePrivacy.addEventListener('click', ()=> closeModal('privacy-modal'));
+                if(closeCookies) closeCookies.addEventListener('click', ()=> closeModal('cookies-modal'));
+                if(closeTerms) closeTerms.addEventListener('click', ()=> closeModal('terms-modal'));
+                if(closeLearnMore) closeLearnMore.addEventListener('click', ()=> closeModal('learn-more-modal'));
+
+                // Save/cancel cookie prefs
+                const saveBtn = document.getElementById('save-cookie-prefs');
+                const cancelBtn = document.getElementById('cancel-cookie-prefs');
+                if(saveBtn) saveBtn.addEventListener('click', ()=>{
+                    const analytics = !!document.getElementById('cookie-analytics')?.checked;
+                    const marketing = !!document.getElementById('cookie-marketing')?.checked;
+                    const prefs = { necessary: true, analytics, marketing };
+                    savePrefs(prefs);
+                    closeModal('cookies-modal');
+                });
+                if(cancelBtn) cancelBtn.addEventListener('click', ()=>{
+                    applyPrefsToUI();
+                    closeModal('cookies-modal');
+                });
+
+                // close modals on backdrop click or ESC
+                document.addEventListener('click', function(e){
+                    ['privacy-modal','cookies-modal','terms-modal','learn-more-modal'].forEach(id=>{
+                        const el = document.getElementById(id);
+                        if(!el || el.classList.contains('hidden')) return;
+                        if(e.target === el) closeModal(id);
+                    });
+                });
+                document.addEventListener('keydown', function(e){ if(e.key === 'Escape') { ['privacy-modal','cookies-modal','terms-modal','learn-more-modal'].forEach(id=>closeModal(id)); }});
+
+                // set UI from stored prefs on load
+                applyPrefsToUI();
+            });
+        })();
+    </script>
+</body>
+</html>
